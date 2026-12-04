@@ -61,7 +61,7 @@ class User extends Database
 		$queryExecute->bindValue(':email', $this->email, PDO::PARAM_STR);
 		$queryExecute->bindValue(':password', $this->password, PDO::PARAM_STR);
 
-		if ($queryExecute->execute()) {
+		if (!$queryExecute->execute()) {
 			throw new Exception("Error connection");
 		}
 	}

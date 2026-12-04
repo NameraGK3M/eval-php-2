@@ -46,21 +46,23 @@ class Trip extends Database {
 
     public function findAll() {
         $queryExecute = $this->db->prepare("SELECT * FROM `trips`");
+        $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 
-        return $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
-
-		if ($queryExecute->execute()) {
+		if (!$queryExecute->execute()) {
 			throw new Exception("Error connection");
 		}
+
+        return $data;
     }
     public function findById() {
         $queryExecute = $this->db->prepare("SELECT `id` FROM `trips`");
+        $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 
-        return $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
-
-		if ($queryExecute->execute()) {
+		if (!$queryExecute->execute()) {
 			throw new Exception("Error connection");
 		}
+
+        return $data;
     }
     public function create() {
         $queryExecute = $this->db->prepare("INSERT INTO `trips`(`id`, `title`, `description`, `budget`, `season`, `created_at`) VALUES (':title',':description',':budget',':season',':created_at'");
@@ -70,12 +72,13 @@ class Trip extends Database {
 		$queryExecute->bindValue(':budget', $this->budget, PDO::PARAM_INT);
 		$queryExecute->bindValue(':season', $this->season, PDO::PARAM_STR);
 		$queryExecute->bindValue(':created_at', $this->created_at, PDO::PARAM_INT);
+        $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 
-        return $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
-
-		if ($queryExecute->execute()) {
+		if (!$queryExecute->execute()) {
 			throw new Exception("Error connection");
 		}
+
+        return $data;
     }
     public function update() {
         $queryExecute = $this->db->prepare("UPDATE `trips` SET `id`=':id',`title`=':title',`description`=':description',`budget`=':budget',`season`=':season',`created_at`=':created_at' ");
@@ -85,21 +88,23 @@ class Trip extends Database {
 		$queryExecute->bindValue(':budget', $this->budget, PDO::PARAM_INT);
 		$queryExecute->bindValue(':season', $this->season, PDO::PARAM_STR);
 		$queryExecute->bindValue(':created_at', $this->created_at, PDO::PARAM_INT);
+        $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 
-        return $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
-
-		if ($queryExecute->execute()) {
+		if (!$queryExecute->execute()) {
 			throw new Exception("Error connection");
 		}
+
+        return $data;
     }
     public function delete() {
         $queryExecute = $this->db->prepare("DELETE FROM `trips` WHERE `id` = :id");
         $queryExecute->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 
-        return $data = $queryExecute->fetchAll(PDO::FETCH_ASSOC);
-
-		if ($queryExecute->execute()) {
+		if (!$queryExecute->execute()) {
 			throw new Exception("Error connection");
 		}
+
+        return $data;
     }
 }

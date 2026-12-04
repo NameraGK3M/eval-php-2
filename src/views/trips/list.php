@@ -7,7 +7,7 @@
 	<button onclick="windows.open('/trips/detail', '_self')">Details</button>
 	<p><?= htmlspecialchars((string) $trip['title']) ?></p>
 	<button onclick="windows.open('/trips/detail', '_self')">Details</button>
-	<p><?= htmlspecialchars((string) $trip['description']) ?></p>
+	<p><?= htmlspecialchars((string) $trip['desc']) ?></p>
 	<button onclick="windows.open('/trips/detail', '_self')">Details</button>
 	<p><?= htmlspecialchars((string) $trip['budget']) ?></p>
 	<button onclick="windows.open('/trips/detail', '_self')">Details</button>
